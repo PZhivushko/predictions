@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Предсказания</title>
+  <script src="https://unpkg.com/@dotlottie/player-component@latest/dist/dotlottie-player.mjs" type="module"></script>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="get-prediction.js" defer></script>
+</head>
+<body>
+
+  <dotlottie-player
+    class="bg-lottie"
+    id="my-anim"
+    src="assets/snow_bg.lottie"
+    background="transparent"
+    speed="1"
+    preserveAspectRatio="xMidYMin meet"
+    loop
+    autoplay>
+  </dotlottie-player>
+
+  <main class="content">
+    <h1 id="prediction-text">Гадаем...</h1>
+    <div class="ball-stage" id="ball-stage">
+      <model-viewer
+        id="magic-ball"
+        src="assets/ball.glb"
+        alt="Магический шар"
+        autoplay
+        exposure="1.0"
+        tone-mapping="neutral"
+        shadow-intensity="1">
+      </model-viewer>
+    </div>
+
+    <form class="question-form is-hidden" id="question-form">
+      <p class="question-hint">А теперь напишите событие — шар подскажет его вероятность:</p>
+      <input
+        id="question-input"
+        type="text"
+        maxlength="120"
+        placeholder="Например: завтра пойдёт снег..."
+        autocomplete="off" />
+      <button id="ask-btn" type="submit">Узнать вероятность</button>
+    </form>
+  </main>
+
+</body>
+</html>
